@@ -64,6 +64,14 @@
     } else {
       _hsq.push(['doNotTrack']);
     }
+
+  // --- NUEVO: evento nombrado para disparar el hit de GA4 en GTM ---
+  window.dataLayer.push({
+    'event': 'consent_update_hit',
+    'consent_analytics': p.analytics ? 'granted' : 'denied',
+    'consent_advertising': p.advertising ? 'granted' : 'denied',
+    'consent_functionality': p.functionality ? 'granted' : 'denied'
+  });
   };
 
   // ---------------------------------------------------------------------
